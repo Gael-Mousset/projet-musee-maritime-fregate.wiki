@@ -1,3 +1,5 @@
+L'intégralité des nommages seront en `Anglais`
+
 ## Nommage des commits :
 
 Les messages de commit devront respecter la forme suivante :
@@ -13,3 +15,10 @@ Les messages de commit devront respecter la forme suivante :
 - style : changement qui n’apporte aucune alteration fonctionnelle ou sémantique (indentation, mise en forme, ajout d’espace, renommante d’une variable…)
 - docs : rédaction ou mise à jour de documentation
 - test : ajout ou modification de tests
+
+`<portée>` représente la fonctionnalité impactée
+
+`<sujet>` décrit les modifications apportées en utilisant la syntaxe suivante :
+- add/update/delete/... register form (#numIssue<issue> si nécessaire)
+
+## Nommage des merge request :
