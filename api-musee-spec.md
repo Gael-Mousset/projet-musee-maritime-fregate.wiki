@@ -2,7 +2,7 @@
 
 ## US1
 
-Objectifs :
+Objectifs : Bandeau header (voir maquette) + Affichage infos pratiques (météo + musée ouvert/fermé)
 
 ### Modèle du domaine
 
@@ -12,6 +12,18 @@ figure ModèleDuDomaine de l'US1
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |--- |--- |--- |--- |--- |--- |--- |
-|nom du dev (*)|Admin|retourne la liste des navires|géré par ApiPlatform| optionnel| GET /api/navires|
+|Théo|Admin|affiche la page d'accueil|géré par ApiPlatform| /| GET /api/musee|
 
-(*) à décider au sein de l'équipe ultérieurement
+## US2
+
+Objectifs : affiche la carte avec marqueur sur les navires du bassin
+
+### Modèle du domaine
+
+figure ModèleDuDomaine de l'US2
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|--- |--- |--- |--- |--- |--- |--- |
+|Hugo|Admin|affiche la page d'accueil|géré par ApiPlatform| /| GET /api/navires|
