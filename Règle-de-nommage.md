@@ -21,4 +21,6 @@ Les messages de commit devront respecter la forme suivante :
 `<sujet>` décrit les modifications apportées en utilisant la syntaxe suivante :
 - add/update/delete/... register form (#numIssue<issue> si nécessaire)
 
+Exemple de commit : `feat(US1) : add register form`
+
 ## Nommage des merge request :
