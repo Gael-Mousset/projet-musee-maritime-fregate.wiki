@@ -33,10 +33,24 @@ figure ModèleDuDomaine de l'US2
 Objectifs : Affiche les informations et les photos d'un bateau
 ### Modèle du domaine
 
-figure ModèleDuDomaine de l'US2
+figure ModèleDuDomaine de l'US3
 
 ### Spec api
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Louis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform| /| GET /api/navire/{?id}|
+|Louis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform|/bateau/{?id}| GET /api/navire/{?id}|
+
+## US 4
+
+Objectifs : Affiche la météo pour les 3 prochains jours
+### Modèle du domaine
+
+figure ModèleDuDomaine de l'US3
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|---|:---:|:---:|:---:|:---:|---:|
+|Gaël|Admin|Affiche la météo pour les 3 prochains jours|géré par ApiPlatform|/meteo| GET /api/meteo/{?id}|
+
