@@ -27,3 +27,16 @@ figure ModèleDuDomaine de l'US2
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |--- |--- |--- |--- |--- |--- |--- |
 |Hugo|Admin|affiche la page d'accueil|géré par ApiPlatform| /| GET /api/navires|
+
+## US 3
+
+Objectifs : Affiche les informations et les photos d'un bateau
+### Modèle du domaine
+
+figure ModèleDuDomaine de l'US2
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|--- |--- |--- |--- |--- |--- |--- |
+|Louis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform| /| GET /api/navire/{?id}|
