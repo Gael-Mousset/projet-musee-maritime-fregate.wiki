@@ -25,7 +25,7 @@ figure ModèleDuDomaine de l'US2
 ### Spec api
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
-|--- |--- |--- |--- |--- |--- |
+|---|:---:|:---:|:---:|:---:|---:|
 |Hugo|Admin|affiche la page d'accueil|géré par ApiPlatform| /| GET /api/navires|
 
 ## US 3
