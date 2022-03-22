@@ -1,0 +1,12 @@
+# US5
+## Navbar fonctionnelle en bas de toutes les pages
+
+Creation d'une navbar présente sur tout les bas de pages 
+
+Elle possède 4 routes :
+- "Accueil" renvoyant vers la page d'accueil avec la route "/"
+- "Météo" renvoyant vers la page de consultation de la météo avec la route "/weather"
+- "Liste bateau 'la flotte' " renvoyant vers la page contenant tous les bateaux avec la route "/boats"
+- "Galerie de photos" renvoyant vers les photos de tous les bateau avec la route "/picture_gallery"
+
+Cette navbar peut aussi se déplier / replier afin de gagner de l'espace sur les pages.
