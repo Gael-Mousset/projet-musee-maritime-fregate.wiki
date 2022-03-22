@@ -65,4 +65,4 @@ figure ModèleDuDomaine de l'US5
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Matis|Admin|Affichage de la navbar en bas de page fonctionnelle|géré par ApiPlatform|*| GET /api/|
+|Matis|Admin|Affichage de la navbar en bas de toutes les pages|géré par ApiPlatform|*| GET /api/|
