@@ -1,5 +1,8 @@
 # US1 (Théo) #1
-## Début de la page d'accueil de l'application avec une image du musée en en-tête et la partie information pratique contenant la météo du jour ainsi que l'état du musée (ouvert/fermé) 
+## Début de la page d'accueil de l'application
+
+Avec une image du musée en en-tête et la partie information pratique contenant la météo du jour ainsi que l'état du musée (ouvert/fermé) 
+
 
 # US5 (Matis) #5
 ## Navbar fonctionnelle en bas de toutes les pages
