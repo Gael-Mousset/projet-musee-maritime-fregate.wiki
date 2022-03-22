@@ -54,3 +54,16 @@ figure ModèleDuDomaine de l'US3
 |---|:---:|:---:|:---:|:---:|---:|
 |Gaël|Admin|Affiche la météo pour les 3 prochains jours|géré par ApiPlatform|/meteo| GET /api/meteo/{?id}|
 
+## US 5
+
+Objectifs : Affichage de la navbar en bas de page fonctionnelle
+### Modèle du domaine
+
+figure ModèleDuDomaine de l'US3
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|---|:---:|:---:|:---:|:---:|---:|
+|Matis|Admin|Affichage de la navbar en bas de page fonctionnelle|géré par ApiPlatform|index| GET /|
+
