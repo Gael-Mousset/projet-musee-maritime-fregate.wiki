@@ -1,6 +1,6 @@
 # Spécification de l'API par US
 
-## US1
+## US1 #1
 
 Objectifs : Bandeau header (voir maquette) + Affichage infos pratiques (météo + musée ouvert/fermé)
 
@@ -14,7 +14,7 @@ figure ModèleDuDomaine de l'US1
 |---|:---:|:---:|:---:|:---:|---:|
 |Théo|Admin|affiche la page d'accueil|géré par ApiPlatform| /| GET /api/musee|
 
-## US2
+## US2 #2
 
 Objectifs : affiche la carte avec marqueur sur les navires du bassin
 
@@ -28,7 +28,7 @@ figure ModèleDuDomaine de l'US2
 |---|:---:|:---:|:---:|:---:|---:|
 |Hugo|Admin|affiche la page d'accueil|géré par ApiPlatform| /| GET /api/navires|
 
-## US 3
+## US 3 #3
 
 Objectifs : Affiche les informations et les photos d'un bateau
 ### Modèle du domaine
@@ -39,31 +39,30 @@ figure ModèleDuDomaine de l'US3
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Louis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform|/bateau/{?id}| GET /api/navire/{?id}|
+|Matis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform|/boats/{?id}| GET /api/navire/{?id}|
 
-## US 4
+## US 4 #4
 
 Objectifs : Affiche la météo pour les 3 prochains jours
 ### Modèle du domaine
 
-figure ModèleDuDomaine de l'US3
+figure ModèleDuDomaine de l'US4
 
 ### Spec api
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Gaël|Admin|Affiche la météo pour les 3 prochains jours|géré par ApiPlatform|/meteo| GET /api/meteo/{?id}|
+|Gaël|Admin|Affiche la météo pour les 3 prochains jours|géré par ApiPlatform|/weather| GET /api/meteo/{?id}|
 
-## US 5
+## US 5 #5
 
 Objectifs : Affichage de la navbar en bas de page fonctionnelle
 ### Modèle du domaine
 
-figure ModèleDuDomaine de l'US3
+figure ModèleDuDomaine de l'US5
 
 ### Spec api
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Matis|Admin|Affichage de la navbar en bas de page fonctionnelle|géré par ApiPlatform|index| GET /api/|
-
+|Matis|Admin|Affichage de la navbar en bas de page fonctionnelle|géré par ApiPlatform|*| GET /api/|
