@@ -65,5 +65,5 @@ figure ModèleDuDomaine de l'US3
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Matis|Admin|Affichage de la navbar en bas de page fonctionnelle|géré par ApiPlatform|index| GET /|
+|Matis|Admin|Affichage de la navbar en bas de page fonctionnelle|géré par ApiPlatform|index| GET /api/|
 
