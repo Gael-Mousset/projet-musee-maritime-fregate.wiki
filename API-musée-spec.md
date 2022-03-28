@@ -66,3 +66,17 @@ figure ModèleDuDomaine de l'US5
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
 |Matis|Admin|Affichage de la navbar en bas de toutes les pages|géré par ApiPlatform|*| GET /api/|
+
+
+## US 6 #6
+
+Objectifs : Affichage de la liste des bateaux du musee
+### Modèle du domaine
+
+figure ModèleDuDomaine de l'US6
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|---|:---:|:---:|:---:|:---:|---:|
+|Ingrid|Admin|Creation de la page affichant la liste des bateaux|géré par ApiPlatform|/boats| GET /api/boats|
