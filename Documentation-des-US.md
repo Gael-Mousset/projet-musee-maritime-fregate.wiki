@@ -3,6 +3,11 @@
 
 Avec une image du musée en en-tête et la partie information pratique contenant la météo du jour ainsi que l'état du musée (ouvert/fermé) 
 
+# US2 (Hugo) #2
+## Affichage de la carte des bateaux
+
+Une fonctionnalité qui permet d'afficher la carte de la rochelle, il ya un zoom sur le musée maritime ainsi que l'emplacement des bateaux, on peut cliquer dessus pour afficher une courte description, savoir si il est ouvert ainsi qu'un lien sur le titre de bateau pour arriver à la page de celui-ci.
+
 
 # US5 (Matis) #5
 ## Navbar fonctionnelle en bas de toutes les pages
