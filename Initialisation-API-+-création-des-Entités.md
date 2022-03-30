@@ -58,3 +58,7 @@ composer require api
 ```
 
 ## Création des Entités :
+
+```php
+php bin/console make:entity
+```
