@@ -14,6 +14,7 @@ Une fonctionnalité qui permet d'afficher la carte de la rochelle, il ya un zoom
 Weather.visualcrossing.com est une api qui fournie des donnée de météo au format json. Grace à elle nous avons pus récupérer les donné météo sur La Rochelle. C'est donnée récupérer, nous les avons utiliser pour qu'elle affiche :
  - une icon représentent la météo
  - la température 
+
 Pour les trois jours qui suive du matin et du midi.  
 
 # US5 (Matis) #5
