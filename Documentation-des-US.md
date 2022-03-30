@@ -8,6 +8,13 @@ Avec une image du musée en en-tête et la partie information pratique contenant
 
 Une fonctionnalité qui permet d'afficher la carte de la rochelle, il ya un zoom sur le musée maritime ainsi que l'emplacement des bateaux, on peut cliquer dessus pour afficher une courte description, savoir si il est ouvert ainsi qu'un lien sur le titre de bateau pour arriver à la page de celui-ci.
 
+# US4 (Gaël) #4
+## Affichage de la météo des trois prochains jours
+
+Weather.visualcrossing.com est une api qui fournie des donnée de météo au format json. Grace à elle nous avons pus récupérer les donné météo sur La Rochelle. C'est donnée récupérer, nous les avons utiliser pour qu'elle affiche :
+ - une icon représentent la météo
+ - la température 
+Pour les trois jours qui suive du matin et du midi.  
 
 # US5 (Matis) #5
 ## Navbar fonctionnelle en bas de toutes les pages
