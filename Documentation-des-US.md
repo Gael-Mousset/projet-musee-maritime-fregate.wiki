@@ -29,3 +29,12 @@ Elle possède 4 routes :
 - "Galerie de photos" renvoyant vers les photos de tous les bateau avec la route "/picture_gallery"
 
 Cette navbar peut aussi se déplier / replier afin de gagner de l'espace sur les pages.
+
+# US6 (Ingrid) #6
+## Création de la page de la liste des bateaux
+
+Tous les bateaux du musée, contenus dans l'api, sont listés dans la page.
+Chaque bateau est représenté par une "carte bateau" affichant l'image et le nom du bateau en question.
+L'image et le nom de chaque bateau sont récupérés depuis l'api et affichés avec react.
+Sur chaque carte se trouve un bouton "détails" amenant à la page de détails du bateau en question.
+La page contient une entête, un composant contenant toutes les cartes et le menu bas (la navbar de l'US3).
