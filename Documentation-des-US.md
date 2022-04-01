@@ -8,6 +8,15 @@ Avec une image du musée en en-tête et la partie information pratique contenant
 
 Une fonctionnalité qui permet d'afficher la carte de la rochelle, il ya un zoom sur le musée maritime ainsi que l'emplacement des bateaux, on peut cliquer dessus pour afficher une courte description, savoir si il est ouvert ainsi qu'un lien sur le titre de bateau pour arriver à la page de celui-ci.
 
+# US3 (Matis) #3
+## Affichage des informations d'un bateau (Description, historique et caractéristiques)
+
+Une fonctionnalité permet d'afficher dans la pages la Description, l'historique, et les caractéristiques d'un bateau choisis et récupérer dans l'api.
+
+Les éléments sont découpés en plusieurs composant par rapport aux informations qu'ils décrivent.
+
+les informations récupérerés de l'api sont données en props dans les différents composants afin de les récupérés dedans
+
 # US4 (Gaël) #4
 ## Affichage de la météo des trois prochains jours
 
