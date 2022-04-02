@@ -22,5 +22,3 @@ Les messages de commit devront respecter la forme suivante :
 - add/update/delete/... register form (#numIssue<issue> si nécessaire)
 
 Exemple de commit : `feat(US1) : add register form #1`
-
-## Nommage des merge request :
