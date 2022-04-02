@@ -59,6 +59,15 @@ composer require api
 
 ## Création des Entités :
 
-```php
+```bash
 php bin/console make:entity
 ```
+
+<div align="center" style="margin-top: 20px"><img src="images/modeleBD.png" /></div>
+
+### Création de la fixture :
+
+```bash
+composer require --dev orm-fixtures
+```
+
