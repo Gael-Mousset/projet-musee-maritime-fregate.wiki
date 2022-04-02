@@ -80,3 +80,15 @@ figure ModèleDuDomaine de l'US6
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
 |Ingrid|Admin|Creation de la page affichant la liste des bateaux|géré par ApiPlatform|/boats| GET /api/boats|
+
+## US 7 #7
+
+Objectifs : Affichage des témoignages des bateaux dans la page de details d'un bateau
+
+figure ModèleDuDomaine de l'US6
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|---|:---:|:---:|:---:|:---:|---:|
+|Théo|Admin|Création du composant React affichant la liste des bateaux|géré par ApiPlatform|/boats/{id}| GET /api/boats/{id}|
