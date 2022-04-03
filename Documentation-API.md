@@ -355,9 +355,11 @@ Cette vedette est, en réalité, le canot-major de l'escorteur d'escadre Duperr�
 
 - Ajout du groupe de normalisation `read` sur tous les attributs de la classe `Boat` permettant d'afficher les attributs lors des requêtes utilisant la méthode `GET` 
 
-- Ajout du groupe de dénormalisation `write` sur tous les attributs de la classe `Boat` sauf "reservations" (car on ne veut pas ajouter de réservation lors de l'ajout d'un bateau) permettant de renseigner les différents attributs lors des requêtes de type `POST`, `PUT`, `PATCH`
+- Ajout du groupe de dénormalisation `write` sur tous les attributs de la classe `Boat` sauf `reservations` (car on ne veut pas ajouter de réservation lors de l'ajout d'un bateau et `history` (explication plus bas) permettant de renseigner les différents attributs lors des requêtes de type `POST`, `PUT`, `PATCH`
 
 - De plus on ajoute les groupes de normalisation `read` des classes `Image`,`Testimonial`,`Reservation` sur l'attribut `name` afin que le nom du bateau de chaque instance de ces classes puisse apparaître lors des requêtes utilisant la méthode `GET`
+
+- Contrainte non vide pour les attributs qui doivent être non nuls 
 
 ```php
 <?php
@@ -511,3 +513,218 @@ class Boat
     private $lon;
 ```
 
+- Setter spécial pour l'attribut `history` afin que lors du `POST` les retours à la ligne  (\n) soient transformés en retours à la ligne HTML (<br/>), donc ajout du groupe de dénormalisation `write` sur ce setter pour qu'il soit utilisé par  l'API à la place du setter basique
+
+```php
+/**
+     * History text html of a Boat
+     * @Groups({"boats:write"})
+     * @SerializedName("history")
+     */
+    public function setTextHistory(string $textHistory): self
+    {
+        $this->history = nl2br($textHistory);
+        return $this;
+    }
+```
+
+## Image Entity : 
+
+- Ajout du groupe de normalisation `read` sur tous les attributs de la classe `Image` permettant d'afficher les attributs lors des requêtes utilisant la méthode `GET` 
+
+- Ajout du groupe de dénormalisation `write` sur tous les attributs de la classe `Image` permettant de renseigner les différents attributs lors des requêtes de type `POST`, `PUT`, `PATCH`
+
+- De plus on ajoute le groupe de normalisation `read` de la classe `Boat` sur l'attribut `fileLocation` afin que lorsqu'on récupère une instance de la  classe `Boat`, on puisse avoir accès au chemin du fichier pour chaque image
+
+- Contrainte non vide pour les attributs qui doivent être non nuls ainsi que la contrainte de validitée sur l'attribut `boat` 
+
+```php
+/**
+ * @ApiResource(
+ *     normalizationContext={"groups"={"images:read"}},
+ *     denormalizationContext={"groups"={"images:write"}}
+ * )
+ * @ORM\Entity(repositoryClass=ImageRepository::class)
+ */
+class Image
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"images:read","images:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $fileLocation;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Boat::class, inversedBy="images")
+     * @Groups ({"images:read","images:write"})
+     * @Assert\Valid()
+     */
+    private $boat;
+}
+```
+
+## Testimonial Entity :
+
+- Ajout du groupe de normalisation `read` sur tous les attributs de la classe `Testimonial` permettant d'afficher les attributs lors des requêtes utilisant la méthode `GET` 
+
+- Ajout du groupe de dénormalisation `write` sur tous les attributs de la classe `Testimonial` permettant de renseigner les différents attributs lors des requêtes de type `POST`, `PUT`, `PATCH`
+
+- De plus on ajoute le groupe de normalisation `read` de la classe `Boat` sur tous les attributs sauf `boat` afin que lorsqu'on récupère une instance de la classe `Boat`, on puisse avoir accès aux valeurs de chaque attribut pour chaque témoignages 
+
+- Contrainte non vide pour les attributs qui doivent être non nuls ainsi que la contrainte de validitée sur l'attribut `boat` 
+
+```php
+/**
+ * @ApiResource(
+ *     normalizationContext={"groups"={"testimonials:read"}},
+ *     denormalizationContext={"groups"={"testimonials:write"}}
+ * )
+ * @ORM\Entity(repositoryClass=TestimonialRepository::class)
+ */
+class Testimonial
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"testimonials:read","testimonials:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $author;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"testimonials:read","testimonials:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $title;
+
+    /**
+     * @ORM\Column(type="text", nullable=true)
+     * @Groups({"testimonials:read","testimonials:write","boats:read"})
+     */
+    private $story;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"testimonials:read","testimonials:write","boats:read"})
+     */
+    private $picture;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"testimonials:read","testimonials:write","boats:read"})
+     */
+    private $audio;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Boat::class, inversedBy="testimonials")
+     * @Groups({"testimonials:read","testimonials:write"})
+     * @Assert\Valid()
+     */
+    private $boat;
+```
+
+## Reservation Entity :
+
+- Ajout du groupe de normalisation `read` sur tous les attributs de la classe `Reservation` permettant d'afficher les attributs lors des requêtes utilisant la méthode `GET` 
+
+- Ajout du groupe de dénormalisation `write` sur tous les attributs de la classe `Reservation` permettant de renseigner les différents attributs lors des requêtes de type `POST`, `PUT`, `PATCH`
+
+- De plus on ajoute le groupe de normalisation `read` de la classe `Boat` sur tous les attributs sauf `boat` afin que lorsqu'on récupère une instance de la classe `Boat`, on puisse avoir accès aux valeurs de chaque attribut pour chaque réservations
+
+- Contrainte non vide pour les attributs qui doivent être non nuls ainsi que la contrainte de validitée sur l'attribut `boat`
+
+```php
+/**
+ * @ApiResource(
+ *     normalizationContext={"groups"={"reservations:read"}},
+ *     denormalizationContext={"groups"={"reservations:write"}}
+ * )
+ * @ORM\Entity(repositoryClass=ReservationRepository::class)
+ */
+class Reservation
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="date")
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $date;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $firstName;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $lastName;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $email;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     */
+    private $phone;
+
+    /**
+     * @ORM\Column(type="integer")
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $nbPerson;
+
+    /**
+     * @ORM\Column(type="time")
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $startHour;
+
+    /**
+     * @ORM\Column(type="time")
+     * @Groups({"reservations:read","reservations:write","boats:read"})
+     * @Assert\NotBlank()
+     */
+    private $endHour;
+
+    /**
+     * @ORM\ManyToOne(targetEntity=Boat::class, inversedBy="reservations")
+     * @ORM\JoinColumn(nullable=false)
+     * @Groups({"reservations:read","reservations:write"})
+     * @Assert\Valid()
+     */
+    private $boat;
+```
