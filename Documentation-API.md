@@ -1,4 +1,4 @@
-## Création de l'API
+# Création de l'API
 
 ### Se connecter sur le conteneur `php-fpm`
 ```bash
@@ -57,7 +57,7 @@ DATABASE_URL="mysql://api:api@mysql:3306/dbsfapi?serverVersion=8.0"
 composer require api
 ```
 
-## Création des Entités :
+# Création des Entités :
 
 ```bash
 php bin/console make:entity
@@ -513,7 +513,7 @@ class Boat
     private $lon;
 ```
 
-- Setter spécial pour l'attribut `history` afin que lors du `POST` les retours à la ligne  (\n) soient transformés en retours à la ligne HTML (<br/>), donc ajout du groupe de dénormalisation `write` sur ce setter pour qu'il soit utilisé par  l'API à la place du setter basique
+- Setter spécial pour l'attribut `history` afin que lors du `POST` les retours à la ligne  (\n) soient transformés en retours à la ligne HTML (`<br/>`), donc ajout du groupe de dénormalisation `write` sur ce setter pour qu'il soit utilisé par  l'API à la place du setter basique
 
 ```php
 /**
