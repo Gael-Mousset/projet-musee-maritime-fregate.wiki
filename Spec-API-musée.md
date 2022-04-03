@@ -20,7 +20,7 @@ Objectifs : affiche la carte avec marqueur sur les navires du bassin
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US2
+<div align="center" style="margin-top: 20px"><img src="images/modeleUS2.png" /></div>
 
 ### Spec api
 
@@ -34,7 +34,7 @@ Objectifs : Affiche les informations et les photos d'un bateau
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US3
+<div align="center" style="margin-top: 20px"><img src="images/modeleUS3.png" /></div>
 
 ### Spec api
 
@@ -76,7 +76,7 @@ Objectifs : Affichage de la liste des bateaux du musee
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US6
+<div align="center" style="margin-top: 20px"><img src="images/modeleUS6.png" /></div>
 
 ### Spec api
 
@@ -90,7 +90,7 @@ Objectifs : Affichage des témoignages des bateaux dans la page de details d'un 
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US6
+<div align="center" style="margin-top: 20px"><img src="images/modeleUS7.png" /></div>
 
 ### Spec api
 
@@ -104,7 +104,7 @@ Objectifs : Affichage des différentes tranches horaires des bateaux dans la pag
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US8
+<div align="center" style="margin-top: 20px"><img src="images/modeleUS8.png" /></div>
 
 ### Spec api
 
@@ -117,6 +117,8 @@ figure ModèleDuDomaine de l'US8
 Objectifs : Affichage de la galerie de photos des bateaux du musée
 
 ### Modèle du domaine :
+
+<div align="center" style="margin-top: 20px"><img src="images/modeleUS10.png" /></div>
 
 ### Spec api
 
