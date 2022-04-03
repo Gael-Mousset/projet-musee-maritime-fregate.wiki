@@ -20,3 +20,9 @@ Cela nous servait à la gestion du projet
 
 Cette pipeline avait pour but de nous avertir des différentes erreurs de développement que nous faisions lorsque nous mettions à jour le projet sur la branche principale  
 
+## Utilisation d'une stack `Docker` contenant 4 services essentiels au projet :
+
+- un serveur web `NGINX` afin d'avoir accès en local au projet depuis un navigateur
+- un conteneur `PHP` afin de réaliser la partie back-end avec `Symfony` et `API Platform`
+- un conteneur `MySQL` qui contiendra notre base de données pour le projet
+- un conteneur `React` afin de réaliser la partie front-end du projet
