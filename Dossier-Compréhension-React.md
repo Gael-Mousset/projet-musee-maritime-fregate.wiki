@@ -38,7 +38,7 @@ Le routage en `React` permet de définir des URL dynamiques réalisant le rendu 
 
 # Découpage en composant React
 
-Dans notre projet, chaque route était associée à un composant dit "principal" servant à faire le rendu global de la page. \n Ce composant pouvait contenir des composant dit "enfant" affichant des éléments spécifiques de la page.
+Dans notre projet, chaque route était associée à un composant dit "principal" servant à faire le rendu global de la page. <br/> Ce composant pouvait contenir des composant dit "enfant" affichant des éléments spécifiques de la page.
 
 - Exemple avec la page   
 
