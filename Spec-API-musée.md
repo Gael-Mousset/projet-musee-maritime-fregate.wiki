@@ -40,7 +40,7 @@ figure ModèleDuDomaine de l'US3
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Matis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform|/boats/{?id}| GET /api/navire/{?id}|
+|Matis|Admin|Affiche les informations et les photos d'un bateau|géré par ApiPlatform|/boats/{?id}| GET /api/navire/{id}|
 
 ## US 4 #4
 
