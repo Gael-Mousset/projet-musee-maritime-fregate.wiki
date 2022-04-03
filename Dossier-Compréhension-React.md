@@ -1,6 +1,10 @@
 # Routage React
 
-```React
+Le routage en `React` permet de définir des URL dynamiques réalisant le rendu de différents composant selon le chemin spécifié 
+
+### Routage de notre projet :
+
+```js
 <BrowserRouter>
         <div className="App">
           <Routes>
@@ -19,9 +23,18 @@
               </Route>
           </Routes>
         </div>
-      </BrowserRouter>
-
+</BrowserRouter>
 ```
+
+- Le composant `<BrowserRouter>` utilise l'`History API` d'`HTML5` pour surveiller l’historique du routage 
+
+- Le composant `<Routes>` contient toutes les routes du routage
+
+- Le composant `<Route>` définit une relation (mapping) entre une URL et un composant. Cela signifie que lorsqu'un utilisateur se rend sur l'URL spécifié dans l'attribut `path`, le composant spécifié dans l'attribut `element` lui est affiché.
+
+- Une route dite "parent" contient toujours un élément de type `Layout` permettant de faire le rendu de ces routes dites "enfants"
+
+- Lorsque l'attribut `path` contient `:` cela veut dire que c'est une route paramétrée (ex : `:boatId` qui varie selon l'id du bateau requis). De plus, s'il contient `*` alors le composant associé sera affiché sur toutes les pages.
 
 # Composant React
 
