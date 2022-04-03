@@ -1,8 +1,8 @@
 # Explication mise en oeuvre DevOps
 
-- Rédaction d'un READme expliquant comment démarrer le projet (voir fichier à la racine du projet)
+Rédaction d'un fichier `READme.md` expliquant comment démarrer le projet (voir fichier à la racine du projet)
 
-### Mise en place d'une règle de nommage pour les commits :
+## Mise en place d'une règle de nommage pour les commits :
 
 [Règle de nommage](https://forge.iut-larochelle.fr/tjamard/2021-2022-info2-dw-projet-musee-maritime-fregate/-/wikis/R%C3%A8gle-de-nommage)
 
