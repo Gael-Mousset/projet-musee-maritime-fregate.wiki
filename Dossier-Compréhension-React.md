@@ -36,6 +36,11 @@ Le routage en `React` permet de définir des URL dynamiques réalisant le rendu 
 
 - Lorsque l'attribut `path` contient `:` cela veut dire que c'est une route paramétrée (ex : `:boatId` qui varie selon l'id du bateau requis). De plus, s'il contient `*` alors le composant associé sera affiché sur toutes les pages.
 
-# Composant React
+# Découpage en composant React
+
+Dans notre projet, chaque route était associée à un composant dit "principal" servant à faire le rendu global de la page. 
+Ce composant pouvait contenir des composant dit "enfant" affichant des éléments spécifiques de la page.
+
+- Exemple avec la page   
 
 # Utilisation de l'API (useState, useEffect) 
