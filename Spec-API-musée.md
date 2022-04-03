@@ -67,8 +67,8 @@ API non utilisé
 ### Spec api
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
-|---|:---:|:---:|:---:|:---:|
-|Matis|Admin|Affichage de la navbar en bas de toutes les pages|géré par ApiPlatform|*|
+|---|:---:|:---:|:---:|:---:|---:|
+|Matis|Admin|Affichage de la navbar en bas de toutes les pages|géré par ApiPlatform| * |
 
 ## US 6 #6
 
