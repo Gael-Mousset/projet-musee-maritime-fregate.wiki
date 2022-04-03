@@ -47,3 +47,8 @@ Chaque bateau est représenté par une "carte bateau" affichant l'image et le no
 L'image et le nom de chaque bateau sont récupérés depuis l'api et affichés avec react.
 Sur chaque carte se trouve un bouton "détails" amenant à la page de détails du bateau en question.
 La page contient une entête, un composant contenant toutes les cartes et le menu bas (la navbar de l'US3).
+
+# US8 (Louis) #8
+## Création de la page des réservations des bateaux
+
+Tous les tranches horaires d'un bateau, contenus dans l'api, sont listés dans la page. il y a un nombre de personnes max qui peut monter dans le bateaux que l'on gère avec le nombre de réservations enregistré selon l'horaire. Cet US n'a pas pu être terminé par manque de temps et de soucis technique. L'affichage est prêt ils nous suffit juste de le remplir avec l'API. Nous pouvons y accéder avec la route /boats/{id}/schedule
