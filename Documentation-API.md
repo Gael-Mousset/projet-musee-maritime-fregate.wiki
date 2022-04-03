@@ -348,3 +348,166 @@ Cette vedette est, en réalité, le canot-major de l'escorteur d'escadre Duperr�
     }
 }
 ```
+
+# Modifications liées à API-Platform
+
+## Boat Entity :   
+
+- Ajout du groupe de normalisation `read` sur tous les attributs de la classe `Boat` permettant d'afficher les attributs lors des requêtes utilisant la méthode `GET` 
+
+- Ajout du groupe de dénormalisation `write` sur tous les attributs de la classe `Boat` sauf "reservations" (car on ne veut pas ajouter de réservation lors de l'ajout d'un bateau) permettant de renseigner les différents attributs lors des requêtes de type `POST`, `PUT`, `PATCH`
+
+- De plus on ajoute les groupes de normalisation `read` des classes `Image`,`Testimonial`,`Reservation` sur l'attribut `name` afin que le nom du bateau de chaque instance de ces classes puisse apparaître lors des requêtes utilisant la méthode `GET`
+
+```php
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Core\Annotation\ApiResource;
+use App\Repository\BoatRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Validator\Constraints as Assert;
+
+/**
+ * @ApiResource(
+ *     normalizationContext={"groups"={"boats:read"}},
+ *     denormalizationContext={"groups"={"boats:write"}}
+ * )
+ * @ORM\Entity(repositoryClass=BoatRepository::class)
+ */
+class Boat
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write","images:read","reservations:read","testimonials:read"})
+     * @Assert\NotBlank()
+     */
+    private $name;
+
+    /**
+     * @ORM\Column(type="boolean")
+     * @Groups({"boats:read","boats:write"})
+     * @Assert\NotBlank()
+     */
+    private $isAvailable;
+
+    /**
+     * @ORM\Column(type="text", nullable=true)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $description;
+
+    /**
+     * @ORM\Column(type="text")
+     * @Groups({"boats:read"})
+     */
+    private $history;
+
+    /**
+     * @ORM\Column(type="integer")
+     * @Groups({"boats:read","boats:write"})
+     * @Assert\NotBlank()
+     */
+    private $nbPersonMax;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write"})
+     * @Assert\NotBlank()
+     */
+    private $openingHours;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $launchYear;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $type;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $material;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $buyingPrice;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $restoration;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $length;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $maxWidth;
+
+    /**
+     * @ORM\Column(type="string", length=255 , nullable=true)
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $maxDraught;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Image::class, mappedBy="boat")
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $images;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Reservation::class, mappedBy="boat", orphanRemoval=true)
+     * @Groups({"boats:read"})
+     */
+    private $reservations;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Testimonial::class, mappedBy="boat")
+     * @Groups({"boats:read","boats:write"})
+     */
+    private $testimonials;
+
+    /**
+     * @ORM\Column(type="float")
+     * @Groups({"boats:read","boats:write"})
+     * @Assert\NotBlank()
+     */
+    private $lat;
+
+    /**
+     * @ORM\Column(type="float")
+     * @Groups({"boats:read","boats:write"})
+     * @Assert\NotBlank()
+     */
+    private $lon;
+```
+
