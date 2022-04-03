@@ -48,7 +48,7 @@ Objectifs : Affiche la météo pour les 3 prochains jours
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US4
+Pas de modèle (API météo)
 
 ### Spec api
 
@@ -62,14 +62,13 @@ Objectifs : Affichage de la navbar en bas de page fonctionnelle
 
 ### Modèle du domaine :
 
-figure ModèleDuDomaine de l'US5
+API non utilisé
 
 ### Spec api
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
-|---|:---:|:---:|:---:|:---:|---:|
-|Matis|Admin|Affichage de la navbar en bas de toutes les pages|géré par ApiPlatform|*| GET /api/|
-
+|---|:---:|:---:|:---:|:---:|
+|Matis|Admin|Affichage de la navbar en bas de toutes les pages|géré par ApiPlatform|*|
 
 ## US 6 #6
 
