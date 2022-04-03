@@ -4,9 +4,9 @@
 
 Objectifs : Bandeau header (voir maquette) + Affichage infos pratiques (météo + musée ouvert/fermé)
 
-### Modèle du domaine
+### Modèle du domaine : 
 
-figure ModèleDuDomaine de l'US1
+Pas de modèle (API météo, Horaires d'ouvertures musée géré côté client)
 
 ### Spec api
 
@@ -18,7 +18,7 @@ figure ModèleDuDomaine de l'US1
 
 Objectifs : affiche la carte avec marqueur sur les navires du bassin
 
-### Modèle du domaine
+### Modèle du domaine :
 
 figure ModèleDuDomaine de l'US2
 
@@ -31,7 +31,8 @@ figure ModèleDuDomaine de l'US2
 ## US 3 #3
 
 Objectifs : Affiche les informations et les photos d'un bateau
-### Modèle du domaine
+
+### Modèle du domaine :
 
 figure ModèleDuDomaine de l'US3
 
@@ -44,7 +45,8 @@ figure ModèleDuDomaine de l'US3
 ## US 4 #4
 
 Objectifs : Affiche la météo pour les 3 prochains jours
-### Modèle du domaine
+
+### Modèle du domaine :
 
 figure ModèleDuDomaine de l'US4
 
@@ -57,7 +59,8 @@ figure ModèleDuDomaine de l'US4
 ## US 5 #5
 
 Objectifs : Affichage de la navbar en bas de page fonctionnelle
-### Modèle du domaine
+
+### Modèle du domaine :
 
 figure ModèleDuDomaine de l'US5
 
@@ -71,7 +74,8 @@ figure ModèleDuDomaine de l'US5
 ## US 6 #6
 
 Objectifs : Affichage de la liste des bateaux du musee
-### Modèle du domaine
+
+### Modèle du domaine :
 
 figure ModèleDuDomaine de l'US6
 
@@ -85,6 +89,8 @@ figure ModèleDuDomaine de l'US6
 
 Objectifs : Affichage des témoignages des bateaux dans la page de details d'un bateau
 
+### Modèle du domaine :
+
 figure ModèleDuDomaine de l'US6
 
 ### Spec api
@@ -97,6 +103,8 @@ figure ModèleDuDomaine de l'US6
 
 Objectifs : Affichage des différentes tranches horaires des bateaux dans la page de planning d'un bateau
 
+### Modèle du domaine :
+
 figure ModèleDuDomaine de l'US8
 
 ### Spec api
@@ -104,3 +112,15 @@ figure ModèleDuDomaine de l'US8
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
 |Louis|Admin|Création du composant React affichant la liste réservations pour chaque bateaux|géré par ApiPlatform|/boats/{id}/schedule|GET /api/boats/{id}|
+
+## US 10
+
+Objectifs : Affichage de la galerie de photos des bateaux du musée
+
+### Modèle du domaine :
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|---|:---:|:---:|:---:|:---:|---:|
+|Théo|Admin|Affichage de la galerie de photos|géré par ApiPlatform|/picture_gallery|GET /api/boats|
