@@ -92,3 +92,15 @@ figure ModèleDuDomaine de l'US6
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
 |Théo|Admin|Création du composant React affichant la liste des bateaux|géré par ApiPlatform|/boats/{id}| GET /api/boats/{id}|
+
+## US 8 #8
+
+Objectifs : Affichage des différentes tranches horaires des bateaux dans la page de planning d'un bateau
+
+figure ModèleDuDomaine de l'US8
+
+### Spec api
+
+|dev|Rôle|Description route|nom contrôleur|nom route|url route|
+|---|:---:|:---:|:---:|:---:|---:|
+|Louis|Admin|Création du composant React affichant la liste réservations pour chaque bateaux|géré par ApiPlatform|/boats/{id}/schedule|GET /api/boats/{id}|
