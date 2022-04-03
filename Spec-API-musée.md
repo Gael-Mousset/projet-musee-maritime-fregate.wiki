@@ -54,7 +54,7 @@ Pas de modèle (API météo)
 
 |dev|Rôle|Description route|nom contrôleur|nom route|url route|
 |---|:---:|:---:|:---:|:---:|---:|
-|Gaël|Admin|Affiche la météo pour les 3 prochains jours|géré par ApiPlatform|/weather| GET /api/meteo/{?id}|
+|Gaël|Admin|Affiche la météo pour les 3 prochains jours|géré par ApiPlatform|/weather|
 
 ## US 5 #5
 
