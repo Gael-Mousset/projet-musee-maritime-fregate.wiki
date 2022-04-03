@@ -40,6 +40,130 @@ Le routage en `React` permet de définir des URL dynamiques réalisant le rendu 
 
 Dans notre projet, chaque route était associée à un composant dit "principal" servant à faire le rendu global de la page. <br/> Ce composant pouvait contenir des composant dit "enfant" affichant des éléments spécifiques de la page.
 
-- Exemple avec la page   
+- Exemple avec le composant `<BoatDetails />` affiché sur la route `/boats/{id}` et faisant le rendu de  plusieurs composants :  
+
+```js
+const BoatDetails = () => {
+
+    [...]
+
+    return (
+        <>
+            <BoatHeader boat={boat} />
+            <BoatDescription boat={boat} />
+            <BoatHistory boat={boat} />
+            <BoatCharacteristics boat={boat} />
+            <BoatTestimonials boat={boat} />
+            <div className="scheduleButtonContainer">
+                <a href={"/boats/"+id+"/schedule"} className="scheduleButton">Planning<span className="arrow"><ArrowForwardIcon/></span></a>
+            </div>
+        </>
+
+    )
+}
+
+export default BoatDetails
+```
+
+- Le rendu du composant est réalisé par la fonction return() 
+
+- On observe notamment qu'un attribut `boat` est passé en paramètre des composant ce qui va permettre de leur envoyer des données (ici des données sur le bateau).
+
+- Exemple avec le composant `<BoatTestimonials />` :
+
+```js
+//Composant affichant la partie sur les témoignages d'un bateau
+//On récupère les données d'un bateau de l'API en paramètre du composant pour les afficher
+
+const BoatTestimonials = (props) => {
+
+    let renderTestimonials; //Affichage des témoignages
+
+    /* Dès que les données de l'API sont reçues,
+    *  affichage de l'auteur et du titre du témoignages,
+    *  puis le contenu du témoignage soit une histoire, soit une image, soit un audio
+    * */
+    if (props !== undefined)
+    {
+        if (props.boat.testimonials !== undefined)
+        {
+            renderTestimonials = props.boat.testimonials.map((testimonial, index) => {
+                return (
+                    <div key={index} className="dataContentContainer">
+                        <div className="dataContentTitleContainer">
+                            {
+                                (testimonial.picture)?<>{"Photo de "}{testimonial.author}</> :<>{testimonial.author}</>
+                            }
+                        </div>
+                        <p className="testimonialTitle">{testimonial.title}</p>
+                        {
+                            (testimonial.story)?<p className="testimonialStory">{testimonial.story}</p> :<></>
+                        }
+                        {
+                            (testimonial.picture)?<><div className="testimonialPicture"><img src={"../"+testimonial.picture} alt="image du témoignage"/></div></> :<></>
+                        }
+                        {
+                            (testimonial.audio)?<audio className="testimonialAudio" src={"../"+testimonial.audio} controls preload="auto" /> :<></>
+                        }
+                    </div>
+                )
+            })
+        }
+    }
+
+    return (
+        <>
+            <div id="WithBarre">
+                <div id="SousTitle">
+                    <h1>Témoignages</h1>
+                </div>
+                <div id="Barre"> </div>
+            </div>
+            <div className="testimonialsContainer">
+                {renderTestimonials}
+            </div>
+        </>
+    )
+}
+
+export default BoatTestimonials
+```
+
+- `props` permet de traiter les données reçues en paramètre du composant (ici un tableau de  témoignages qui est ensuite parcouru pour en afficher les éléments)      
 
 # Utilisation de l'API (useState, useEffect)
+
+La fonction `useEffect` permet de contenir du code "imperatif" or ici il sert à appeler l'API grâce à la fonction `fetch` ou l'on spécifie l’URL requise pour faire appelle à une API, puis grâce à la fonction `then` on transforme la réponse en `Json` pour que l'on puisse l'exploiter, et on met les valeurs reçues en l’occurrence ici tous les bateaux dans la variable voulu.
+
+Une fois toute la base de donnée mise en place nous avons pu la récupérer grâce à la fonction useEffect :
+
+```JS
+    //fonction qui permet de recuperer tout les bateaux
+    useEffect(()=>{
+        fetch("http://localhost:8000/api/boats.json")
+            .then(response => response.json())
+            .then((value) => {
+                setBoats(value);
+            })
+        },
+        [])
+```
+
+Mais lorsqu'on appelle l’API pour recevoir tous les bateaux nous avons besoins de les stocker avec la fonction `useState` <br/> <br/>
+
+La fonction `useState` permet de renvoyer une valeur d'état local (ici `boats`) et permet également de mettre à jour celle-ci, de base c'est initialiser avec du vide puis, grâce à la variable `setBoats` et ensuite d'effectuer le rendu de ces données dans le composant.
+
+```JS
+let [boats, setBoats] = useState([]);
+```
+Lorsque tout cela est effectué, il nous suffit de parcourir tous les bateaux grâce à la fonction `map` mais attention il faut penser à mettre une clé unique pour chaque bateau de la map en utilisant la variable `index`
+
+```JS
+const renderedBoats = boats.map((boat, index )=>{
+            return(
+            ...
+
+            )
+        });
+
+```
