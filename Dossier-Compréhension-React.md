@@ -137,7 +137,7 @@ La fonction `useEffect` permet de contenir du code "imperatif" or ici il sert à
 
 Une fois toute la base de donnée mise en place nous avons pu la récupérer grâce à la fonction useEffect :
 
-```JS
+```js
     //fonction qui permet de recuperer tout les bateaux
     useEffect(()=>{
         fetch("http://localhost:8000/api/boats.json")
@@ -153,12 +153,12 @@ Mais lorsqu'on appelle l’API pour recevoir tous les bateaux nous avons besoins
 
 La fonction `useState` permet de renvoyer une valeur d'état local (ici `boats`) et permet également de mettre à jour celle-ci, de base c'est initialiser avec du vide puis, grâce à la variable `setBoats` et ensuite d'effectuer le rendu de ces données dans le composant.
 
-```JS
+```js
 let [boats, setBoats] = useState([]);
 ```
 Lorsque tout cela est effectué, il nous suffit de parcourir tous les bateaux grâce à la fonction `map` mais attention il faut penser à mettre une clé unique pour chaque bateau de la map en utilisant la variable `index`
 
-```JS
+```js
 const renderedBoats = boats.map((boat, index )=>{
             return(
             ...
