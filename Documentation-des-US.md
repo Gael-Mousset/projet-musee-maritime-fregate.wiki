@@ -114,7 +114,109 @@ L'image et le nom de chaque bateau sont récupérés depuis l'api et affichés a
 Sur chaque carte se trouve un bouton "détails" amenant à la page de détails du bateau en question.
 La page contient une entête, un composant contenant toutes les cartes et le menu bas (la navbar de l'US3).
 
+# US7 (Théo) #7
+## Affichage des témoignages d'un bateau
+
+Dans la page de details d'un bateau une catégorie "Témoignages" est dédiée afin de lister touts les témoignages du bateau  
+
+- Composant `<BoatTestimonials />` : 
+
+```js
+let renderTestimonials; //Affichage des témoignages
+
+    /* Dès que les données de l'API sont reçues,
+    *  affichage de l'auteur et du titre du témoignages,
+    *  puis le contenu du témoignage soit une histoire, soit une image, soit un audio
+    * */
+    if (props !== undefined)
+    {
+        if (props.boat.testimonials !== undefined)
+        {
+            renderTestimonials = props.boat.testimonials.map((testimonial, index) => {
+                return (
+                    <div key={index} className="dataContentContainer">
+                        <div className="dataContentTitleContainer">
+                            {
+                                (testimonial.picture)?<>{"Photo de "}{testimonial.author}</> :<>{testimonial.author}</>
+                            }
+                        </div>
+                        <p className="testimonialTitle">{testimonial.title}</p>
+                        {
+                            (testimonial.story)?<p className="testimonialStory">{testimonial.story}</p> :<></>
+                        }
+                        {
+                            (testimonial.picture)?<><div className="testimonialPicture"><img src={"../"+testimonial.picture} alt="image du témoignage"/></div></> :<></>
+                        }
+                        {
+                            (testimonial.audio)?<audio className="testimonialAudio" src={"../"+testimonial.audio} controls preload="auto" /> :<></>
+                        }
+                    </div>
+                )
+            })
+        }
+    }
+
+```
+
 # US8 (Louis) #8
 ## Création de la page des réservations des bateaux
 
 Tous les tranches horaires d'un bateau, contenus dans l'api, sont listés dans la page. il y a un nombre de personnes max qui peut monter dans le bateaux que l'on gère avec le nombre de réservations enregistré selon l'horaire. Cet US n'a pas pu être terminé par manque de temps et de soucis technique. L'affichage est prêt ils nous suffit juste de le remplir avec l'API. Nous pouvons y accéder avec la route /boats/{id}/schedule
+
+# US10 (Théo) 
+## Affichage d'une galerie de photos des bateaux du musée 
+
+Découpage en 2 composants :
+
+- `<PictureGalleryPage />` réalisant le rendu de la page de la galerie
+
+- `<PictureGallery />` réalisant l'affichage de chaque photos de chaque bateau du musée
+
+```js
+const PictureGallery = () => {
+
+    // Initialisation du tableau qui contiendra les données des bateaux
+    let [boats, setBoats] = useState([]);
+
+    useEffect(() => {
+        // Déclaration de la fonction asynchrone récupérant les données
+        const fetchData = async () => {
+            // Récupération des données de tous les bateaux de l'API
+            const data = await fetch(`http://localhost:8000/api/boats.json`);
+            // Conversion de la requête en JSON
+            const json = await data.json();
+            // Envoie des données dans un tableau
+            setBoats(json);
+        }
+
+        // Appele de la fonction récupérant les données
+        fetchData()
+            // Interception de toutes les erreurs éventuelles
+            .catch(console.error);
+    }, [])
+
+    // Fonction qui pour chaque bateau affichent ses photos sous forme de galerie
+    const renderedBoats = boats.map((boat, index)=>{
+
+        const renderedImages = boat.images.map((image, index) => {
+            return (
+                <div key={index} className="imageGallery">
+                    <img src={"../"+image.fileLocation} />
+                </div>
+            )
+        });
+
+        //affichage du conteneur d'images de chaque bateau
+        return(
+                <div key={index} className="dataContentContainer">
+                    <div className="dataContentTitleContainer">
+                        {boat.name}
+                    </div>
+                    {
+                        (boat.images)?<><div className="imageGalleryConstainer">{renderedImages}</div></> :<></>
+                    }
+                </div>
+        )
+    });
+
+```
