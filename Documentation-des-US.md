@@ -1,7 +1,73 @@
 # US1 (Théo) #1
-## Début de la page d'accueil de l'application
+## Première partie de la page d'accueil de l'application
 
 Avec une image du musée en en-tête et la partie information pratique contenant la météo du jour ainsi que l'état du musée (ouvert/fermé) 
+
+- L'API de la météo est récupérée depuis un site externe et implémentée dans la page via une requête à cette API
+
+- Puis les horaires du musée sont gérées côtés client afin d'afficher si le musée est ouvert ou non
+
+```js
+    let renderState;      /* Variable contenant l'état du musée à afficher */
+    let stateColor;       /* Variable contenant la couleur de l'état */
+    let renderReOpening;  /* Variable contenant l'heure de réouvertuve du musée pendant la pause de midi */
+
+    let currentDate = new Date(); /* Récupération de la date courante de l'utilisateur */
+
+    /* Si on est lundi le musée affiche 'fermé' en rouge */
+    if (currentDate.getDay() == 1)
+    {
+        renderState = "fermé";
+        stateColor = {color: 'red'};
+    }
+    else
+    {
+        /* Si on est samedi les horaires sont de 13h30 à 17h30 */
+        if (currentDate.getDay() == 6 && currentDate.getHours() >= 13 && currentDate.getHours() <= 18 )
+        {
+            if (currentDate.getHours() == 13 && currentDate.getMinutes() < 30 || currentDate.getHours() == 18 && currentDate.getMinutes() > 30)
+            {
+                renderState = "fermé";
+                stateColor = {color: 'red'};
+            }
+            else
+            {
+                renderState = "ouvert";
+                stateColor = {color: 'green'};
+            }
+        }
+        else
+        {
+            /* Si on est de mardi, mercredi, jeudi vendredi ou dimanche les horaires sont de 10h à 12h30 puis 13h30 à 17h30 */
+            if (currentDate.getHours() >= 10 && currentDate.getHours() <= 18)
+            {
+                /* À la pause de midi on affiche l'heure de réouverture du musée */
+                if (currentDate.getHours() == 12 && currentDate.getMinutes() > 30 || currentDate.getHours() == 13 && currentDate.getMinutes() < 30)
+                {
+                    renderState = "fermé";
+                    stateColor = {color: 'red'};
+                    renderReOpening = "(Ouvre à 13h30)";
+                }
+                else if (currentDate.getHours() == 17 && currentDate.getMinutes() > 30)
+                {
+                    renderState = "fermé";
+                    stateColor = {color: 'red'};
+                }
+                else
+                {
+                    renderState = "ouvert";
+                    stateColor = {color: 'green'};
+                }
+            }
+            else
+            {
+                renderState = "fermé";
+                stateColor = {color: 'red'};
+            }
+        }
+    }
+
+```
 
 # US2 (Hugo) #2
 ## Affichage de la carte des bateaux
